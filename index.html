@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StayKos</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--t:#0f766e;--l:#e6f4f1;--g:#6b7280;--b:#e5e7eb}
+*{box-sizing:border-box;margin:0}
+body{font:14px Nunito,sans-serif;background:#d9e2e1;color:#111827}
+#app{max-width:420px;margin:auto;min-height:100vh;background:#fff;padding-bottom:80px}
+h1,h2,h3{font-family:'Baloo 2',sans-serif}h1{font-size:21px}h3{font-size:15px}
+a{color:inherit}header{background:var(--t);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
+header div{flex:1}header a{text-decoration:none;font-weight:800}
+.logo{width:34px;height:34px;border-radius:8px}
+main{padding:16px}p{color:var(--g);margin:4px 0 12px}
+.c{border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:10px;display:block;text-decoration:none}
+.h{background:var(--t);color:#fff}.h p{color:#fff;margin:0}
+.btn{display:block;text-align:center;background:var(--t);color:#fff;padding:12px;border-radius:10px;font-weight:800;margin-top:10px}
+.o{background:#fff;color:var(--t);border:1px solid var(--t)}
+.gr{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin-bottom:10px}.two{grid-template-columns:1fr 1fr}.gr .c{margin:0}
+.y{background:#fef3c7;border-color:#f59e0b;color:#b45309;text-align:center;font-weight:800;font-size:12px}
+.r{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.bar{height:5px;background:var(--l);margin-top:6px}.bar i{display:block;height:5px;background:var(--t)}
+.x{overflow-x:auto;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid var(--b);padding:6px;text-align:left}th{background:var(--l)}
+img.f{width:100%;height:100px;object-fit:cover;border-radius:8px;background:var(--l);font-size:11px}
+label{display:block;font-weight:800;margin-top:10px}input,select{width:100%;padding:10px;border:1px solid var(--b);border-radius:8px;font:inherit}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:420px;margin:auto;background:#fff;border-top:1px solid var(--b);display:flex;justify-content:space-around;padding:12px 4px}
+nav a{color:var(--g);padding:6px 8px;border-radius:9px}nav a.on{background:var(--l);color:var(--t);font-weight:800}
+</style></head><body><div id="app"></div>
+<script>
+const A=document.getElementById('app'),
+L=(h,t,c='')=>`<a class="btn ${c}" href="#${h}">${t}</a>`,
+T=(rows)=>`<div class="x"><table>${rows.split(';').map((r,i)=>`<tr>${r.split('|').map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table></div>`,
+F=(l,v,t='text')=>`<label>${l}<input type="${t}" ${v}></label>`,
+img=(s,c='f')=>`<img class="${c}" src="${s}" alt="Foto ${s}">`,
+logo=c=>`<img class="${c}" src="logo.png" alt="" onerror="this.style.display='none'">`;
+// kode,nama,alt,jenis,bobot,alamat,harga,jarak,kamar,skor
+const K=[
+['CEX','Kos Cendana Exclusive','A15','Putri','0,240 (24.0%)','Jl. HR. Soebrantas (Depan UIN Suska Riau)','900.000','0,40',2,'254544'],
+['KNG','Kos Kenanga','A10','Putri','0,223 (22.3%)','Jl. HR. Soebrantas Gg. Kenanga, Panam','650.000','0,65',2,'444544'],
+['MWD','Kos Mawaddah','A1','Putri','0,194 (19.4%)','Jl. Tuah Karya Ujung, Panam','750.000','0,80',4,'344454'],
+['PAL','Kos Putri Althaf','A3','Putri','0,193 (19.3%)','Jl. Purwodadi Ujung, Panam','550.000','0,95',2,'544334'],
+['RBO','Kos Restoe Boemi','A13','Putra','0,150 (15.0%)','Jl. Garuda Sakti Km 1,5, Panam','750.000','1,30',4,'334544']];
+const W=[['HSB','Harga Sewa','0,327 · 32.7%'],['JKK','Jarak Kampus','0,315 · 31.5%'],['KFS','Fasilitas','0,137 · 13.7%'],['KML','Keamanan','0,126 · 12.6%'],['KDK','Kebersihan','0,056 · 5.6%'],['ATL','Akses Lokasi','0,039 · 3.9%']];
+const bars=()=>K.map((k,i)=>`<div style="margin-top:12px"><div class="r"><span>#${i+1} ${k[1]}</span><span>${k[4]}</span></div><div class="bar"><i style="width:${parseFloat(k[4].replace(',','.'))/.0024}%"></i></div></div>`).join('');
+const P={
+dash:['Dashboard','Ringkasan hasil penentuan kos terbaik untuk mahasiswa dengan metode AHP.',()=>`<div class="c h"><b>Rekomendasi Terbaik (#1)</b><h1>Kos Cendana Exclusive</h1><p>Kode: CEX (A15) · Bobot global 0,240 (24.0%)</p></div><div class="gr"><div class="c">Alternatif<h1>5 Kos</h1>dari 20 data</div><div class="c">Prioritas<h1>HSB</h1>0,327 (32.7%)</div><div class="c">Rasio CR<h1>0,021</h1>Konsisten</div></div><div class="c"><h3>Bobot Prioritas Global (5 Kos Utama)</h3>${bars()}</div>`+L('data','Lihat Data & Ranking Kos')+L('hier','Lihat Bobot Kriteria','o')],
+hier:['Struktur Hierarki AHP','Tiga level: tujuan, kriteria, dan alternatif.',()=>`<div class="c" style="background:#dcfce7;color:#15803d;text-align:center"><b>Level 1 · Menentukan kos terbaik untuk mahasiswa UIN Suska Riau</b></div><p>Level 2 · Bobot kriteria (nilai eigen)</p><div class="gr">${W.map((w,i)=>`<div class="c y">${w[0]} (C${i+1})<br>${w[1]}<br>${w[2]}</div>`).join('')}</div><p>Level 3 · Alternatif kos</p>${K.map((k,i)=>`<a class="c r" href="#k${i}"><span>#${i+1} ${k[0]} (${k[2]}) · ${k[1]}</span><span>${k[4].slice(0,5)}</span></a>`).join('')}`],
+data:['Data & Ranking Kos','Kartu Visual · 5 alternatif utama AHP',()=>`<div class="gr two">${K.map((k,i)=>`<a class="c" href="#k${i}">${img(k[0]+'.jpg')}<h3>#${i+1} ${k[1]}</h3><p>${k[5]}</p><b style="color:var(--t)">Rp ${k[6]}/bln</b><p>W ${k[4].slice(0,5)} · ${k[7]} km · ${k[3]}<br>${k[8]} kamar · Skor ${[...k[9]]}</p></a>`).join('')}<div>${L('semua','Lihat 20 Alternatif Kos','o')+L('tambah','+ Tambah Kos')}</div></div>`],
+semua:['20 Alternatif Kos','Data alternatif A1–A20 sesuai laporan.',()=>T('Kode|Nama|Jenis|Harga/bln|Jarak;'+'Mawaddah,750,0.80;Sohia,650,0.90;Putri Althaf,550,0.95;Ulan,600,1.20;Azura,700,0.85;Nelkha,550,1.40;Pink Suci,650,1.10;Hesty,520,1.50;Karunia,600,1.00;Kenanga,650,0.65;Muslimah,550,1.10;Putri Ashatu,680,0.75;Restoe Boemi,750,1.30;Putri Mutiara Asri,700,0.95;Cendana Exclusive,900,0.40;Silvia,650,1.20;Putri A9,600,0.60;Putri Muslimah,550,1.35;Tanifa,620,1.05;Bunda,500,1.60'.split(';').map((s,i)=>{const[n,h,j]=s.split(',');return`A${i+1}|${i==19?'Kost':'Kos'} ${n}|${i==8?'Campur':i==12?'Putra':'Putri'}|Rp ${h} rb|${j.replace('.',',')} km`}).join(';'))],
+tambah:['Tambah Alternatif Kos','Skor harga dan jarak otomatis dikonversi ke skala 1–5.',()=>F('Kode alternatif','value="A21"')+'<label>Jenis kos<select><option>Putri<option>Putra<option>Campur</select></label>'+F('Nama tempat kos','placeholder="Masukkan nama kos"')+F('Alamat lengkap','placeholder="Area Panam / sekitar UIN Suska"')+F('Harga sewa / bulan (Rp)','value="650000"')+F('Jarak ke kampus (m)','value="800"')+F('Kamar tersedia','value="2"')+F('Pengelola kos','placeholder="Nama pengelola"')+['Fasilitas (KFS)','Keamanan (KML)','Kebersihan (KDK)','Akses lokasi (ATL)'].map(x=>`<label>${x}<select><option>4 · Bagus<option>5 · Sangat Bagus<option>3 · Biasa</select></label>`).join('')+F('Foto kos (opsional)','','file')+L('semua','Simpan Data Kos')+L('data','Batal','o')],
+kri:['Kriteria & Matriks','Perbandingan berpasangan 6 kriteria dengan skala Saaty.',()=>T('|HSB|JKK|KFS|KML|KDK|ATL;HSB|1|1|3|3|5|7;JKK|1|1|3|3|5|5;KFS|1/3|1/3|1|1|3|5;KML|1/3|1/3|1|1|3|3;KDK|1/5|1/5|1/3|1/3|1|2;ATL|1/7|1/5|1/5|1/3|1/2|1;Jumlah|3,01|3,07|8,53|8,67|17,50|23,00')+'<h3>Bobot Kriteria (Nilai Eigen)</h3>'+W.map((w,i)=>`<div class="c r"><span>${w[0]} (C${i+1}) · ${w[1]}</span><span>${w[2].replace('· ','(')})</span></div>`).join('')+L('cr','Lihat Uji Konsistensi')],
+cr:['Uji Konsistensi','Matriks konsisten apabila CR ≤ 0,10 (10%).',()=>'<div class="c h"><h1>CR = 0,021 (2,1%)</h1>KONSISTEN DAN VALID</div>'+T('Ukuran|Nilai;Lambda maksimum (λmax)|6,130;Consistency Index (CI)|0,026;Random Index (RI, n = 6)|1,24;Consistency Ratio (CR)|0,021')+'<h3>Skala Penilaian Saaty</h3>'+T('Nilai|Keterangan;1|Sama penting;3|Sedikit lebih penting;5|Lebih penting;7|Sangat lebih penting;9|Mutlak lebih penting')+L('tahap','Lanjut ke Tahapan AHP')],
+tahap:['Tahapan AHP','Tahap 1 & 2: matriks kuadrat, nilai eigen, dan konsistensi.',()=>T('Kriteria|Jml baris A²|Eigen (W)|WSV|CV;HSB|132,85|0,327|1,984|6,067;JKK|128,11|0,315|1,906|6,051;KFS|55,89|0,137|0,838|6,117;KML|51,15|0,126|0,760|6,032;KDK|22,78|0,056|0,349|6,232;ATL|15,78|0,039|0,245|6,282;Total|406,56|1,000||')+'<div class="c">λmax = 6,130 · CI = 0,026 · CR = 0,021</div>'+L('alt','Tahap 3: Matriks Alternatif')+L('sin','Tahap 4: Sintesis Global','o')],
+alt:['Tahap 3 · Alternatif','Matriks perbandingan 5×5 untuk kriteria HSB (C1).',()=>T('HSB|KNG|CEX|RBO|MWD|PAL|Eigen;KNG|1|3|2|1/3|1/2|0,159;CEX|1/3|1|1/2|1/5|1/4|0,062;RBO|1/2|2|1|1/4|1/3|0,097;MWD|3|5|4|1|2|0,419;PAL|2|4|3|1/2|1|0,263')+'<h3>Nilai eigen lokal HSB</h3>'+T('Kos|Eigen;MWD · Kos Mawaddah|0,419;PAL · Kos Putri Althaf|0,263;KNG · Kos Kenanga|0,159;RBO · Kos Restoe Boemi|0,097;CEX · Kos Cendana Exclusive|0,062')+L('sin','Lanjut ke Tahap 4')],
+sin:['Tahap 4 · Sintesis','Bobot global = bobot alternatif × bobot kriteria.',()=>T('Kos|HSB|JKK|KFS|KML|KDK|ATL|W;CEX|0,0203|0,1317|0,0316|0,0344|0,0129|0,0090|0,240;KNG|0,0520|0,0828|0,0316|0,0344|0,0129|0,0090|0,223;MWD|0,1370|0,0195|0,0105|0,0113|0,0129|0,0030|0,194;PAL|0,0860|0,0504|0,0315|0,0115|0,0043|0,0090|0,193;RBO|0,0317|0,0306|0,0316|0,0344|0,0129|0,0090|0,150')+'<div class="c h">Prioritas tertinggi<h1>Kos Cendana Exclusive</h1>Bobot global 0,240 (24.0%)</div>'+L('lap','Lihat Laporan & Komparasi')],
+lap:['Laporan & Komparasi','Perbandingan head-to-head tiga kos teratas.',()=>`<div class="gr">${['CEX (#1)','KNG (#2)','MWD (#3)'].map(x=>`<div class="c y">${x}</div>`).join('')}</div>`+T('Aspek|CEX|KNG|MWD;Harga (ribu)|900|650|750;Jarak (km)|0,40|0,65|0,80;Fasilitas|4/5|4/5|4/5;Keamanan|5/5|5/5|4/5;Kebersihan|4/5|4/5|5/5;Akses|4/5|4/5|4/5;Bobot global|0,240|0,223|0,194')+L('rekap','Rekapitulasi Akhir')],
+rekap:['Rekapitulasi Akhir','Urutan prioritas AHP · CR 0,021 (2,1%), valid.',()=>T('#|Nama kos|Harga|Bobot|%;'+K.map((k,i)=>`${i+1}|${k[1]}|${k[6].slice(0,3)} rb|${k[4].slice(0,5)}|${k[4].slice(7,-1)}`).join(';'))+'<div class="c"><b>Kesimpulan:</b> Kos Cendana Exclusive (CEX/A15) menjadi prioritas pertama dengan bobot 0,240.</div>'],
+profil:['Profil & Pengaturan','',()=>'<div class="c"><h3>StayKos</h3>SPK Pemilihan Kos Terbaik · Metode AHP<p>Prototipe Sistem Pendukung Keputusan untuk membantu mahasiswa UIN Sultan Syarif Kasim Riau memilih kos terbaik berdasarkan 6 kriteria.</p></div>'+F('Nama aplikasi','value="StayKos"')+F('Institusi studi kasus','value="Universitas Islam Negeri Sultan Syarif Kasim Riau"')+'<label>Mode tema<select><option>Terang<option>Gelap</select></label>'+L('dash','Simpan Pengaturan')+L('','Keluar','o')]};
+K.forEach((k,i)=>P['k'+i]=[k[1],`${k[0]} (${k[2]}) · Kos ${k[3]} · Peringkat #${i+1}`,()=>img(k[0]+'.jpg')+`<div class="c">${k[5]}<h1>Rp ${k[6]} per bulan</h1>${k[7]} km ke kampus · ${k[8]} kamar tersedia<br>Pengelola ${k[1]}</div>`+T('Kriteria|Nilai|Skor;'+['Harga sewa (HSB)','Jarak kampus (JKK)','Fasilitas (KFS)','Keamanan (KML)','Kebersihan (KDK)','Akses lokasi (ATL)'].map((n,j)=>`${n}|${j==0?'Rp '+k[6]:j==1?k[7]+' km':{3:'Biasa',4:'Bagus',5:'Sangat Bagus'}[k[9][j]]}|${k[9][j]}/5`).join(';'))+`<div class="c h">Bobot prioritas global<h1>${k[4]}</h1></div>`]);
+function show(){
+const h=location.hash.slice(1),p=P[h];
+if(!p){A.innerHTML=`<div class="h" style="text-align:center;padding:36px">${logo('')}<h1 style="font-size:32px">StayKos</h1>SPK Pemilihan Kos Terbaik · Metode AHP<br><br>Universitas Islam Negeri<br>Sultan Syarif Kasim Riau</div><main><div class="c"><h1>Masuk ke Sistem SPK</h1><p>Analisis kriteria dan perankingan kos terbaik sekitar kampus UIN Suska Riau.</p>${F('Nama pengguna','value="admin"')+F('Kata sandi','value="1234567890"','password')+L('dash','Masuk ke Dashboard')}<p style="text-align:center;margin-top:14px">6 kriteria penilaian · CR = 2,1% (konsisten)</p></div></main>`;A.querySelector('img').style.width='90px';return}
+const on=/^k\d|data|semua|tambah/.test(h)?'data':/kri|cr/.test(h)?'kri':/tahap|alt|sin/.test(h)?'tahap':/lap|rekap/.test(h)?'lap':'dash';
+A.innerHTML=`<header>${h=='dash'?logo('logo'):'<a href="javascript:history.back()">‹</a>'}<div><h3>StayKos</h3>UIN Suska Riau</div><a href="#profil">Profil</a></header><main><h1>${p[0]}</h1><p>${p[1]}</p>${p[2]()}</main><nav>${[['dash','Beranda'],['data','Data Kos'],['kri','Kriteria'],['tahap','Tahapan'],['lap','Laporan']].map(([i,t])=>`<a class="${i==on?'on':''}" href="#${i}">${t}</a>`).join('')}</nav>`;
+scrollTo(0,0)}
+onhashchange=show;show();
+</script></body></html>
